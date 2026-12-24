@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ใครโดน เกมปาร์ตี้</title>
+<meta name="claude:search" content="เกมปาร์ตี้ภาษาไทยบนมือถือ สุ่มว่าใครจะโดน เริ่มจากใส่ชื่อผู้เล่น ไปหน้าเลือกเกม แล้วเข้าหน้าเกม มีเทน้ำใส่แก้ว วงล้อสุ่มชื่อ จระเข้งับ ระเบิดส่งต่อ และวางนิ้วสุ่มคน แก้บทลงโทษเองได้ หน้าตาสีสดแบบงานวัด Party game, random picker, spin the wheel, pour water, crocodile dentist, hot potato, finger chooser, lobby.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Mitr:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--red:#e8332c;--dark:#3a0d1c;--yel:#ffd02e;--aqua:#35c4d7;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--dark);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.big{font-family:Mitr,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.25;margin:0}
+p{margin:0}
+button{font-size:17px;min-height:48px;border:0;border-radius:14px;padding:10px 18px;background:var(--dark);color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(2px)}
+button.alt{background:#fff;color:var(--dark);box-shadow:inset 0 0 0 2px var(--dark)}
+button.ic{width:48px;padding:0;display:grid;place-items:center;flex:none}
+input{font:16px "IBM Plex Sans Thai",sans-serif;color:var(--dark);background:#fff;border:2px solid var(--dark);border-radius:12px;height:48px;padding:0 12px;width:100%}
+:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-pour" viewBox="0 0 120 120"><path d="M25 28h70l-9 82H34z" fill="#e9fbff"/><path d="M28 50q17-9 34 0t30 0l-6 60H34z" fill="#0d7fb8"/><path d="M74 48q10 4 18 2l-6 60H72z" fill="#0a659a"/><path d="M25 28h70l-9 82H34z" fill="none" stroke="#3a0d1c" stroke-width="5" stroke-linejoin="round"/><circle cx="49" cy="74" r="6" fill="#fff"/><circle cx="73" cy="74" r="6" fill="#fff"/><circle cx="50" cy="75" r="3"/><circle cx="72" cy="75" r="3"/><path d="M54 88q7 7 14 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 3q9 12 0 17-9-5 0-17" fill="#0d7fb8"/></symbol>
+<symbol id="s-wheel" viewBox="0 0 120 120"><path d="M42 112l18-46 18 46z" fill="#3a0d1c"/><circle cx="60" cy="56" r="48" fill="#3a0d1c"/><g transform="translate(60 56)"><path d="M0 0V-42A42 42 0 0 1 36-21z" fill="#fff"/><path d="M0 0L36-21A42 42 0 0 1 36 21z" fill="#e8332c"/><path d="M0 0L36 21A42 42 0 0 1 0 42z" fill="#35c4d7"/><path d="M0 0V42A42 42 0 0 1-36 21z" fill="#fff"/><path d="M0 0L-36 21A42 42 0 0 1-36-21z" fill="#e8332c"/><path d="M0 0L-36-21A42 42 0 0 1 0-42z" fill="#35c4d7"/><circle r="17" fill="#ffd02e" stroke="#3a0d1c" stroke-width="4"/><circle cx="-6" cy="-2" r="2.6"/><circle cx="6" cy="-2" r="2.6"/><path d="M-5 5q5 5 10 0" stroke="#3a0d1c" stroke-width="3" fill="none"/></g><path d="M50 0h20L60 20z" fill="#3a0d1c"/></symbol>
+<symbol id="s-croc" viewBox="0 0 120 120"><circle cx="34" cy="28" r="17" fill="#1e8a4c"/><circle cx="86" cy="28" r="17" fill="#1e8a4c"/><path d="M12 58q0-30 48-30t48 30v10H12z" fill="#28a75d"/><path d="M12 66h96v24H12z" fill="#7a1230"/><path d="M12 86h96q0 28-48 28T12 86z" fill="#1e8a4c"/><path d="M16 66h14l-7 14zM34 66h14l-7 14zM54 66h14l-7 14zM74 66h14l-7 14zM92 66h14l-7 14zM26 90h14l-7-13zM46 90h14l-7-13zM66 90h14l-7-13zM84 90h14l-7-13z" fill="#fff"/><circle cx="34" cy="26" r="9" fill="#fff"/><circle cx="86" cy="26" r="9" fill="#fff"/><circle cx="37" cy="28" r="4"/><circle cx="83" cy="28" r="4"/><circle cx="52" cy="50" r="3"/><circle cx="68" cy="50" r="3"/></symbol>
+<symbol id="s-bomb" viewBox="0 0 120 120"><path d="M72 28q6-20 26-14" stroke="#8a5a2b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M100 2l4 9 10-1-7 8 6 8-10-2-6 8-1-10-9-4 9-5z" fill="#ffd02e" stroke="#e8332c" stroke-width="2"/><path d="M58 22l24 8-5 14-24-8z" fill="#5c1c33"/><circle cx="54" cy="72" r="42" fill="#3a0d1c"/><path d="M24 58q6-18 24-20" stroke="#8c4761" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="41" cy="70" r="8" fill="#fff"/><circle cx="68" cy="70" r="8" fill="#fff"/><circle cx="43" cy="72" r="4"/><circle cx="66" cy="72" r="4"/><ellipse cx="55" cy="93" rx="8" ry="6" fill="#e8332c"/></symbol>
+<symbol id="s-touch" viewBox="0 0 120 120"><circle cx="54" cy="36" r="32" fill="#fff" opacity=".45"/><circle cx="54" cy="36" r="21" fill="#fff"/><path d="M44 36a10 10 0 0 1 20 0v30l25 6q12 3 10 15l-5 31H52L31 88q-6-9 2-13 6-3 11 4z" fill="#ffc9a3" stroke="#3a0d1c" stroke-width="5" stroke-linejoin="round"/><path d="M48 33q6-6 12 0v7H48z" fill="#e8332c"/></symbol>
+<symbol id="s-react" viewBox="0 0 120 120"><circle cx="60" cy="66" r="46" fill="#3a0d1c"/><path d="M50 4h20v18H50z" fill="#3a0d1c"/><circle cx="60" cy="66" r="36" fill="#fff"/><path d="M60 66V30A36 36 0 0 1 96 66z" fill="#e8332c"/><circle cx="48" cy="66" r="4"/><circle cx="72" cy="66" r="4"/><path d="M50 82q10-9 20 0" stroke="#3a0d1c" stroke-width="4" fill="none" stroke-linecap="round"/></symbol></defs></svg>
+
+<style>
+header.top{background:repeating-conic-gradient(from 0deg at 50% 118%,#e8332c 0 7deg,#d3231f 7deg 14deg);color:#fff;padding:22px 0 24px;text-align:center}
+header.top h1{font-size:clamp(46px,13vw,76px);line-height:1.2;text-shadow:0 5px 0 var(--dark)}
+header.top p{font-size:18px}
+.card{background:#fff;border:4px solid var(--dark);border-radius:22px;padding:20px 18px;margin:0 auto 16px;max-width:560px}
+.card h2{font-size:22px;margin-bottom:10px}
+.col{display:grid;gap:10px}
+.row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.row small{flex:none;font-size:14px;width:62px;text-align:right}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{flex:1 1 140px}
+#err{background:var(--yel);border-radius:12px;padding:10px 12px}
+#qr{width:min(250px,68vw);aspect-ratio:1;margin:0 auto 12px}#qr svg{width:100%;height:100%;display:block}
+#link{font-size:14px;overflow-wrap:anywhere;text-align:center;background:#fff3c4;border-radius:12px;padding:10px;margin-bottom:10px;user-select:all;-webkit-user-select:all}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;list-style:none;margin:0;padding:0}
+.ppl li{display:flex;align-items:center;gap:10px;background:var(--aqua);border-radius:14px;padding:6px 6px 6px 12px;min-height:56px;font-weight:600;overflow-wrap:anywhere}
+.ppl li.off{background:#e6dde0}
+.ppl li:nth-child(3n+2){background:var(--yel)}.ppl li:nth-child(3n){background:#ffa9c0}.ppl li.off:nth-child(n){background:#e6dde0}
+.ppl li span{flex:1}.ppl li small{font-weight:400;font-size:14px;display:block}
+.ppl .ic{background:transparent;color:var(--dark)}
+#menu{padding-bottom:36px}
+.mt{display:flex;align-items:center;gap:12px;padding-block:14px;color:#fff}.mt h1{font-size:28px}
+#wait{color:#fff;font-size:18px;margin-bottom:12px}
+#games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.g{display:flex;align-items:center;flex-direction:column;gap:4px;text-align:center;color:var(--dark);border-radius:22px;padding:16px 10px;border:4px solid var(--dark);height:auto}
+#games .g:disabled{cursor:default;opacity:1}symbol{overflow:visible}#bar{min-height:68px}
+.g svg{width:min(108px,70%);aspect-ratio:1;display:block}
+.g b{font-size:19px;font-weight:600;display:block}
+.g span{font:400 14px/1.45 "IBM Plex Sans Thai",sans-serif}
+.g:first-child{grid-column:1/-1;flex-direction:row;text-align:left;gap:16px;padding:12px 18px}
+.g:first-child svg{width:116px;flex:none}.g:first-child b{font-size:25px}.g:first-child span{font-size:16px}
+@media(min-width:680px){#games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+details summary{font:600 19px Mitr,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
+summary::after{content:"แก้ไข";margin-left:auto;font-size:15px;text-decoration:underline}
+#lost{position:fixed;inset:auto 0 0;background:var(--yel);padding:12px 16px;text-align:center;font-weight:600;z-index:5}
+</style>
+
+<main id="p1">
+<header class="top"><div class="wrap"><h1>ใครโดน</h1><p id="sub"></p></div></header>
+<div class="wrap">
+ <section class="card" id="entry" hidden><form id="ef" class="col"><h2 id="et"></h2><label for="myn">ชื่อของคุณ</label><input id="myn" maxlength="16" autocomplete="nickname" required><p id="err" role="alert" hidden></p><button id="ego"></button><button type="button" id="solo" class="alt">เล่นเครื่องเดียว ส่งมือถือวนกัน</button></form></section>
+ <section class="card" id="inv" hidden><h2>ชวนเพื่อนสแกนเข้าห้อง</h2><div id="qr" role="img" aria-label="QR code สำหรับเข้าห้อง"></div><p id="link"></p><div class="acts"><button id="copy">คัดลอกลิงก์</button><button id="share" class="alt" hidden>ส่งลิงก์</button></div></section>
+ <section class="card" id="who1" hidden><h2 id="cnt"></h2><ul class="ppl" id="ppl"></ul></section>
+ <section class="card" id="local" hidden><h2>ใครเล่นบ้าง</h2><div id="plist"></div><div class="acts"><button id="addp" class="alt">เพิ่มผู้เล่น</button><button id="zero" class="alt">ล้างคะแนน</button></div><p id="note" style="margin-top:12px;font-size:15px"></p></section>
+ <div class="col" style="max-width:560px;margin:0 auto 36px"><button id="tomenu" style="min-height:62px;font-size:22px" hidden>ไปเลือกเกม</button><p id="w1" style="color:#fff;text-align:center;font-size:18px" hidden></p><button id="leave" class="alt" hidden>ออกจากห้อง</button></div>
+</div></main>
+
+<main id="menu" hidden><div class="wrap">
+ <div class="mt"><button class="ic" id="mback" aria-label="กลับไปหน้าผู้เล่น"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M14 3l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>เลือกเกม</h1></div>
+ <p id="wait" hidden></p>
+ <div id="games"></div>
+ <section class="card" style="max-width:none"><h2>คะแนนคนโดน</h2><ul class="ppl" id="ppl2"></ul></section>
+ <details class="card" id="pens" style="max-width:none"><summary>บทลงโทษ</summary><div id="dlist"></div><div class="acts"><button id="addd" class="alt">เพิ่มบทลงโทษ</button></div></details>
+ <button id="sound" class="alt" aria-pressed="true"></button>
+</div></main>
+
+<main id="play" hidden>
+<style>
+#play{height:100%;min-height:540px;display:flex;flex-direction:column;background:var(--f);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#bar{display:flex;align-items:center;gap:12px;padding:10px 16px}
+#bar h2{font-size:20px}
+#turn{text-align:center;padding:0 16px;min-height:74px}
+#turn .big{font-size:32px;overflow-wrap:anywhere}
+#stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}
+#stage>svg{width:100%;height:100%;max-width:560px;display:block}
+#ctl{padding:10px 16px 22px;display:grid;gap:10px;width:100%;max-width:560px;margin:auto}
+#ctl .main{min-height:68px;font-size:23px;touch-action:none}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:8px 4px;font-size:16px}
+.seg [aria-pressed=false]{background:#fff;color:var(--dark)}
+#pad{position:absolute;inset:0;touch-action:none}
+#pad p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;font-size:19px;pointer-events:none}
+.dot{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;background:#fff;border:9px solid var(--dark);pointer-events:none}
+.dot.on{background:var(--yel)}
+.dot.hit{background:var(--red);transform:scale(1.5)}
+.dot.out{opacity:.25}
+.tooth{cursor:pointer}.tooth:focus-visible{outline:none}.tooth:focus-visible path{stroke:#ffd02e;stroke-width:7}
+.tooth.down{pointer-events:none}.tooth.down path{fill:#c98a99}
+#jaw{transition:transform .13s ease-in}
+#bombs{animation:sh .5s infinite alternate;transform-origin:50% 60%}
+@keyframes sh{from{transform:rotate(-4deg)}to{transform:rotate(4deg) scale(1.04)}}
+button:disabled{opacity:.6;cursor:default}#stage>svg{transition:transform .2s}
+</style>
+<div id="bar"><button class="ic" id="back" aria-label="กลับไปเลือกเกม"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M14 3l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="gname" style="flex:1"></h2><button id="skip" class="alt" hidden>ข้ามตานี้</button></div>
+<div id="turn"><p id="hint" aria-live="polite"></p><p class="big" id="who"></p></div>
+<div id="stage"></div>
+<div id="ctl"></div>
+</main>
+<p id="lost" role="status" hidden></p>
+
+<dialog id="res" aria-labelledby="rname">
+<style>
+#res{border:0;padding:0;width:min(430px,calc(100% - 32px));border-radius:26px;background:var(--yel);color:var(--dark);text-align:center;border:5px solid var(--dark)}
+#res::backdrop{background:#3a0d1cd9}
+#res>div{padding:26px 20px 20px;display:grid;gap:12px}
+#rname{font-size:clamp(34px,10vw,48px);overflow-wrap:anywhere;color:var(--dark)}
+#rpen{background:#fff;border-radius:16px;padding:18px 14px;font-size:20px;font-weight:600;overflow-wrap:anywhere}
+</style>
+<div><p id="rwhy"></p><h2 id="rname"></h2><p id="rpen"></p>
+<button id="reroll" class="alt">เปลี่ยนบทลงโทษ</button><button id="again">เล่นอีกรอบ</button><button id="other" class="alt">เลือกเกมอื่น</button><p id="rwait" hidden>รอหัวห้องเริ่มรอบใหม่</p></div>
+</dialog>
+
+<script>
+{
+/* เซิร์ฟเวอร์ส่งข้อความสาธารณะ (MQTT) ใช้ตัวแรกที่ต่อได้ ข้อความทุกอันเข้ารหัสด้วยกุญแจที่อยู่ในลิงก์ห้อง */
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const LIBS=['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'];
+const CAN=/^https?:$/.test(location.protocol)&&!!(window.crypto&&crypto.subtle)&&window===window.top&&!/claude/.test(location.hostname);
+
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+const store=(s,k,v)=>{try{if(v===undefined)return JSON.parse(s().getItem(k));s().setItem(k,JSON.stringify(v))}catch(e){return null}};
+const LS=()=>localStorage,SS=()=>sessionStorage;
+
+const DEF=['เต้นท่าไก่ย่าง 10 วินาที','เล่าเรื่องน่าอายหนึ่งเรื่อง','ร้องเพลงหนึ่งท่อนให้เพื่อนฟัง','ทำเสียงสัตว์ที่เพื่อนเลือก','ชมเพื่อนคนหนึ่ง 3 ข้อ','พูดลงท้ายด้วย "เหมียว" จนจบรอบหน้า','ดื่มน้ำเปล่าหมดแก้ว','ลุกนั่ง 10 ครั้ง'];
+const old=store(LS,'kraidon')||{};
+let snd=old.snd!==false,idn=0;
+const mk=(n,s)=>({id:'L'+(++idn),n,s:+s||0,on:1});
+const localP=()=>(Array.isArray(old.p)&&old.p.length>1?old.p:[1,2,3,4].map(i=>({n:'ผู้เล่น '+i,s:0}))).map(p=>mk(String(p.n),p.s));
+/* S คือสถานะของทั้งห้อง หัวห้องเป็นคนแก้แล้วส่งให้ทุกเครื่อง */
+let S={rev:0,ph:'lobby',p:[],d:Array.isArray(old.d)&&old.d.length?old.d:DEF,g:null,res:null,last:null};
+let online=false,host=true,joined=false,secret='',me=store(SS,'kd-id')||rid(10);store(SS,'kd-id',me);
+const save=()=>{if(!host)return;if(!online)old.p=S.p.map(p=>({n:p.n,s:p.s}));old.d=S.d;old.snd=snd;store(LS,'kraidon',old);if(online)store(SS,'kd-host',{secret,S})};
+const P=id=>S.p.find(p=>p.id==id),nm=id=>{const p=P(id);return p?p.n.trim()||'ไม่มีชื่อ':'คนที่ออกไปแล้ว'};
+const mine=id=>!online||id==me;
+
+/* ---------- เสียง ---------- */
+let ac;
+function beep(f,t=.08,type='square',v=.06){
+  if(!snd)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+t)}catch(e){}
+}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const boom=()=>{beep(90,.6,'sawtooth',.18);beep(55,.8,'square',.14);buzz([200,60,300])};
+
+/* ---------- เครือข่าย ---------- */
+let mq=null,topic='',key=null,q=Promise.resolve(),seen={},lastSt=0,beat=null;
+const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(Error('lib'));document.head.append(s)});
+async function net(sec,want){
+  if(!window.mqtt)await load(LIBS[0]);
+  const h=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t+sec)));
+  topic='kraidon/'+[...(await h('topic:'))].slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('');
+  key=await crypto.subtle.importKey('raw',await h('key:'),'AES-GCM',false,['encrypt','decrypt']);
+  for(const i of want==null?BROKERS.map((_,i)=>i):[want]){
+    if(!BROKERS[i])continue;
+    const c=mqtt.connect(BROKERS[i],{clientId:'kd_'+rid(14),clean:true,reconnectPeriod:1500,connectTimeout:8000,keepalive:20});
+    const ok=await new Promise(r=>{const t=setTimeout(()=>r(false),9000);c.once('connect',()=>{clearTimeout(t);r(true)});c.on('error',()=>{})});
+    if(!ok){c.end(true);continue}
+    mq=c;await new Promise(r=>c.subscribe(topic,{qos:1},r));
+    c.on('connect',hello);c.on('message',(t,b)=>{q=q.then(()=>recv(b)).catch(()=>{})});
+    return i;
+  }
+  throw Error('broker');
+}
+let sq=Promise.resolve();
+function send(o,qos=1){
+  if(!mq)return;const c=mq,k=key,b=new TextEncoder().encode(JSON.stringify({...o,id:me}));
+  sq=sq.then(async()=>{const iv=crypto.getRandomValues(new Uint8Array(12)),e=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,b)),m=new Uint8Array(12+e.length);m.set(iv);m.set(e,12);
+    if(qos||c.connected)c.publish(topic,m,{qos})}).catch(()=>{});
+}
+async function recv(b){
+  b=new Uint8Array(b);let m;try{m=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))))}catch(e){return}
+  if(m.id==me)return;
+  if(m.t=='lv'){if(S.g&&m.k==S.g.k&&G&&G.live)G.live(m.x);return}
+  if(host){
+    if(m.t=='hi')join(m);
+    if(m.t=='act'&&S.g&&m.k==S.g.k&&m.tn==S.g.tn&&P(m.id))handle(m.id,m.a);
+    if(m.t=='bye')kick(m.id);
+  }else if(m.t=='st'){
+    lastSt=Date.now();if(m.S.rev<=S.rev)return;S=m.S;
+    if(P(me))joined=true;else if(joined){quit('คุณออกจากห้องแล้ว');return}
+    render();
+  }
+}
+const hello=()=>{if(!online)return;if(host)send({t:'st',S});else send({t:'hi',n:myName})};
+let myName=store(LS,'kd-name')||'';
+function join(m){
+  seen[m.id]=Date.now();let p=P(m.id);
+  if(p){if(!p.on){p.on=1;commit()}else send({t:'st',S},0);return}
+  if(S.p.length>=12)return send({t:'st',S});
+  let n=String(m.n||'').trim().slice(0,16)||'เพื่อน',b=n,i=2;while(S.p.some(x=>x.n==n))n=b.slice(0,13)+' '+i++;
+  S.p.push({id:m.id,n,s:0,on:1});beep(700,.1,'triangle',.1);commit();
+}
+function kick(id){const i=S.p.findIndex(p=>p.id==id);if(i<0||id==me)return;S.p.splice(i,1);const g=S.g;if(g&&!g.over&&g.cur==id)advance(g);commit()}
+function heart(){
+  clearInterval(beat);beat=setInterval(()=>{
+    if(host){const t=Date.now();let c=0;for(const p of S.p)if(p.id!=me&&p.on&&t-(seen[p.id]||0)>15000){p.on=0;c=1}
+      c?commit():send({t:'st',S},0)}
+    else{hello();const l=Date.now()-lastSt>14000;$('lost').hidden=!l;$('lost').textContent=joined?'ขาดการเชื่อมต่อกับหัวห้อง กำลังลองใหม่':'ยังไม่พบห้องนี้ หัวห้องต้องเปิดหน้าเกมค้างไว้'}
+  },4000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)hello()});
+/* หัวห้องเรียกทุกครั้งที่สถานะเปลี่ยน */
+function commit(){S.rev=Math.max(S.rev+1,Date.now());save();if(online)send({t:'st',S});render()}
+
+/* ---------- หน้า 1 ---------- */
+const X='<svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+const hashRoom=()=>{const m=/^#r(\d)([a-z0-9]{16})$/.exec(location.hash);return m&&{b:+m[1],s:m[2]}};
+let view='entry',room=hashRoom(),busy=false;
+const fail=t=>{$('err').hidden=!t;$('err').textContent=t||''};
+function quit(msg){
+  if(online&&!host)send({t:'bye'});clearInterval(beat);clean();const c=mq;mq=null;if(c)sq.then(()=>setTimeout(()=>c.end(),300));
+  online=joined=false;host=true;G=null;S={...S,ph:'lobby',p:[],g:null,res:null};view='entry';$('lost').hidden=true;fail(msg);render();
+}
+async function start(){
+  const sec=room?room.s:rid(16);let b;
+  b=await net(sec,room?room.b:null);
+  secret=sec;online=true;view='room';host=!room;joined=host;lastSt=Date.now();
+  if(host){S={rev:0,ph:'lobby',p:[{id:me,n:myName,s:0,on:1}],d:S.d,g:null,res:null,last:null};history.replaceState(null,'','#r'+b+sec);commit()}
+  else{S={...S,rev:0,p:[]};hello();render()}
+  heart();
+}
+$('ef').onsubmit=async e=>{e.preventDefault();if(busy)return;myName=$('myn').value.trim();if(!myName)return;store(LS,'kd-name',myName);
+  busy=true;fail('');$('ego').textContent='กำลังเชื่อมต่อ...';
+  try{await start()}catch(x){fail('เชื่อมต่อห้องไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วกดใหม่ หรือเล่นเครื่องเดียวไปก่อน')}
+  busy=false;render();
+};
+function solo(){online=false;host=true;view='local';S={...S,ph:'lobby',p:localP(),g:null,res:null};render()}
+$('solo').onclick=solo;
+$('leave').onclick=()=>quit('');
+$('tomenu').onclick=()=>{beep(600,.08,'triangle',.1);S.ph='menu';commit();scrollTo(0,0)};
+$('mback').onclick=()=>{S.ph='lobby';commit()};
+$('copy').onclick=async()=>{let t='คัดลอกแล้ว';try{await navigator.clipboard.writeText(location.href)}catch(e){const r=document.createRange();r.selectNodeContents($('link'));const s=getSelection();s.removeAllRanges();s.addRange(r);t='กดค้างที่ลิงก์เพื่อคัดลอก'}$('copy').textContent=t;setTimeout(()=>$('copy').textContent='คัดลอกลิงก์',2000)};
+$('share').hidden=!navigator.share;$('share').onclick=()=>navigator.share({title:'ใครโดน',text:'มาเล่นเกมใครโดนกัน',url:location.href}).catch(()=>{});
+let qrFor='';
+async function qr(){if(qrFor==location.href)return;qrFor=location.href;$('link').textContent=location.href;try{if(!window.qrcode)await load(LIBS[1]);const c=qrcode(0,'M');c.addData(location.href);c.make();$('qr').innerHTML=c.createSvgTag({cellSize:4,margin:8,scalable:true})}catch(e){$('qr').hidden=true}}
+const ppl=()=>S.p.map((p,i)=>`<li class="${p.on?'':'off'}"><span>${esc(p.n)}<small>${[online&&i==0?'หัวห้อง':'',online&&p.id==me?'คุณ':'',p.on?'':'หลุดการเชื่อมต่อ','โดน '+(+p.s||0)].filter(Boolean).join(' · ')}</small></span>${online&&host&&p.id!=me?`<button class="ic" data-k="${esc(p.id)}" aria-label="นำ ${esc(p.n)} ออก">${X}</button>`:''}</li>`).join('');
+for(const u of['ppl','ppl2'])$(u).onclick=e=>{const b=e.target.closest('[data-k]');if(b)kick(b.dataset.k)};
+function locals(){
+  $('plist').innerHTML=S.p.map((p,i)=>`<div class="row"><input id="p${i}" maxlength="16" aria-label="ชื่อผู้เล่น ${i+1}" value="${esc(p.n)}"><small>โดน ${+p.s||0}</small><button class="ic alt" data-dp="${i}" aria-label="ลบผู้เล่น ${i+1}"${S.p.length<3?' hidden':''}>${X}</button></div>`).join('');$('addp').hidden=S.p.length>=12}
+$('local').oninput=e=>{S.p[+e.target.id.slice(1)].n=e.target.value;save()};
+$('local').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.dp)S.p.splice(+b.dataset.dp,1);else if(b.id=='addp')S.p.push(mk('ผู้เล่น '+(S.p.length+1),0));else S.p.forEach(p=>p.s=0);commit();if(b.id=='addp')$('p'+(S.p.length-1)).select()};
+
+/* ---------- หน้า 2 ---------- */
+function pens(){$('dlist').innerHTML=S.d.map((d,i)=>`<div class="row"><input id="d${i}" maxlength="80" aria-label="บทลงโทษ ${i+1}" value="${esc(d)}"><button class="ic alt" data-dd="${i}" aria-label="ลบบทลงโทษ ${i+1}"${S.d.length<2?' hidden':''}>${X}</button></div>`).join('');$('addd').hidden=S.d.length>=30}
+$('pens').oninput=e=>{S.d[+e.target.id.slice(1)]=e.target.value;save()};
+$('pens').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.dd)S.d.splice(+b.dataset.dd,1);else S.d.push('');save();pens();if(b.id=='addd')$('d'+(S.d.length-1)).focus()};
+$('sound').onclick=()=>{snd=!snd;save();render()};
+$('games').onclick=e=>{const b=e.target.closest('.g');if(b&&host){beep(600,.08,'triangle',.1);begin(b.dataset.g)}};
+
+/* ---------- วาดหน้าจอจากสถานะ ---------- */
+let G=null,mounted=null,stop=()=>{},later=[],hostT=[],shown='';
+const put=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
+const hint=t=>{if($('hint').textContent!=t)$('hint').textContent=t};
+const who=t=>{if($('who').textContent!=t)$('who').textContent=t};
+const wait=(f,ms)=>later.push(setTimeout(f,ms)),hwait=(f,ms)=>hostT.push(setTimeout(f,ms));
+function clean(){stop();stop=()=>{};later.forEach(clearTimeout);later=[];mounted=null}
+function render(){
+  const inRoom=view!='entry',ph=inRoom&&(joined||!online)?S.ph:'lobby',pg=ph+view;
+  $('p1').hidden=ph!='lobby';$('menu').hidden=ph!='menu';$('play').hidden=ph!='game';
+  if(pg!=shown){shown=pg;scrollTo(0,0);if(ph=='menu')pens();if(ph=='lobby'&&view=='local')locals()}else if(ph=='lobby'&&view=='local')locals();
+  if(ph!='game'&&mounted)clean();
+  const n=S.p.length;
+  if(ph=='lobby'){
+    $('sub').textContent=view=='entry'&&room?'เพื่อนชวนคุณเข้าห้อง':view=='room'&&host?'ให้เพื่อนเข้าห้องก่อน แล้วไปเลือกเกม':view=='room'?'เข้าห้องแล้ว รอเพื่อนคนอื่น':'เกมปาร์ตี้ลุ้นว่าใครจะซวย';
+    $('entry').hidden=view!='entry';$('et').textContent=room?'เข้าห้อง':'สร้างห้องใหม่';if(!busy)$('ego').textContent=room?'เข้าห้อง':'สร้างห้องและรับ QR';$('solo').hidden=!!room;
+    if(document.activeElement!=$('myn')&&!$('myn').value)$('myn').value=myName;
+    $('inv').hidden=!(view=='room'&&host);if(view=='room'&&host)qr();
+    $('who1').hidden=view!='room';$('cnt').textContent='อยู่ในห้อง '+n+' คน';put('ppl',ppl());
+    $('local').hidden=view!='local';$('note').textContent=CAN?'':'หน้านี้เล่นได้แบบส่งมือถือเครื่องเดียววนกัน ห้องออนไลน์พร้อม QR ใช้ได้เมื่อนำไฟล์เกมไปวางบนเว็บโฮสต์ของคุณ';
+    $('tomenu').hidden=!(inRoom&&host);$('tomenu').disabled=n<2;$('tomenu').style.opacity=n<2?.55:1;
+    $('leave').hidden=!(view=='room'&&!host);
+    const w=view!='room'?'':host?(n<2?'รอเพื่อนอย่างน้อย 1 คน':''):joined?'รอหัวห้องไปเลือกเกม':n>=12?'ห้องเต็มแล้ว':'กำลังเข้าห้อง...';$('w1').textContent=w;$('w1').hidden=!w;
+  }
+  if(ph=='menu'){
+    put('games',GAMES.filter(g=>g.m==null||g.m==online).map(g=>`<button class="g" data-g="${g.id}" style="background:${g.c}"${host?'':' disabled'}><svg aria-hidden="true"><use href="#s-${g.id}"/></svg><div><b>${g.t}</b><span>${g.x}</span></div></button>`).join(''));
+    $('mback').hidden=!host;$('wait').hidden=host;$('wait').textContent='รอ '+(S.p[0]?S.p[0].n:'หัวห้อง')+' เลือกเกม';put('ppl2',ppl());$('pens').hidden=!host;
+    $('sound').textContent='เสียง: '+(snd?'เปิด':'ปิด');$('sound').setAttribute('aria-pressed',snd);
+  }
+  if(ph=='game'){
+    const g=S.g;
+    if(mounted!=g.k){clean();mounted=g.k;G=GAMES.find(x=>x.id==g.id);G.live=null;$('play').style.setProperty('--f',G.c);$('gname').textContent=G.t;who('');hint('');$('stage').innerHTML='';$('ctl').innerHTML='';G.mount(g);scrollTo(0,0)}
+    $('back').hidden=!host;$('skip').hidden=!(host&&online&&g.cur&&g.cur!=me&&!g.over&&g.id!='wheel');
+    G.up(g);
+  }
+  const r=S.res,D=$('res');
+  if(ph=='game'&&r){$('rwhy').textContent=r.why;$('rname').textContent=r.n+' โดน!';$('rpen').textContent=r.pen;for(const b of['reroll','again','other'])$(b).hidden=!host;$('rwait').hidden=host;if(!D.open){D.showModal();if(online&&r.id==me)buzz([100,50,100,50,400])}}
+  else if(D.open)D.close();
+}
+
+/* ---------- กติกา (ทำงานที่เครื่องหัวห้อง) ---------- */
+let secretBad=0,lastPass=0;
+const curOf=g=>P(g.cur);
+function advance(g){const o=g.o;let i=o.indexOf(g.cur);for(let k=0;k<o.length;k++){i=(i+1)%o.length;const p=P(o[i]);if(p&&p.on)break}g.cur=o[i];g.tn++}
+function begin(id){
+  hostT.forEach(clearTimeout);hostT=[];const o=S.p.filter(p=>p.on).map(p=>p.id);
+  if(o.length<2){S.ph='lobby';S.g=null;S.res=null;return commit()}
+  const g={id,k:rid(6),o,tn:0,over:false,cur:o.includes(S.last)?S.last:o[rnd(o.length)]};
+  if(id=='pour')Object.assign(g,{v:15+rnd(15),lim:102+Math.random()*10,z:old.z??1});
+  if(id=='croc'){g.down=[];secretBad=rnd(12)}
+  if(id=='bomb')g.st=0;
+  if(id=='wheel'||id=='touch'||id=='react')g.cur=null;
+  if(id=='react'){g.st=0;g.t={};hwait(()=>{g.st=1;commit();hwait(()=>endReact(g),5000)},3000+rnd(5000))}
+  S.g=g;S.res=null;S.ph='game';commit();
+}
+const pick=o=>{const a=S.d.map(d=>d.trim()).filter(Boolean),b=a.filter(d=>d!=o),l=b.length?b:a;return l.length?l[rnd(l.length)]:'ให้เพื่อนในวงเลือกบทลงโทษ'};
+function lose(id,why,ms){S.g.over=true;S.g.hit=id;commit();hwait(()=>{const p=P(id);if(p)p.s++;S.last=id;S.res={id,n:id?nm(id):'นิ้วสีแดง',why,pen:pick()};commit()},ms)}
+function endReact(g){if(g.over)return;const a=g.o.filter(i=>P(i)&&P(i).on);if(!a.length)return;const m=i=>g.t[i]??1e6+Math.random();const l=a.reduce((x,y)=>m(y)>m(x)?y:x);lose(l,g.t[l]==null?'ไม่ได้แตะ':'แตะช้าที่สุด',1800)}
+function handle(id,a){
+  const g=S.g;if(!g||g.over)return;const t=g.cur==id;
+  if(g.id=='pour'){
+    if(a.z!=null&&(id==me||!online)&&g.tn==0){g.z=old.z=a.z;return commit()}
+    if(!t||!isFinite(a.v))return;g.v=Math.max(g.v,Math.min(140,+a.v));if(a.a=='spill')return lose(id,'ทำน้ำล้นแก้ว',1300);if(a.a=='done'){advance(g);commit()}
+  }
+  if(g.id=='croc'&&t){const i=a.i|0;if(i<0||i>11||g.down.includes(i))return;if(i==secretBad)return lose(id,'โดนจระเข้งับ',1100);g.down.push(i);advance(g);commit()}
+  if(g.id=='wheel'&&!g.sp){const n=g.o.length,i=rnd(n);g.sp=360*6-(i+.12+Math.random()*.76)*360/n;commit();hwait(()=>lose(g.o[i],'วงล้อเลือกแล้ว',900),5300)}
+  if(g.id=='bomb'&&t){
+    if(!g.st){g.st=1;g.cat=CAT[rnd(CAT.length)];g.D=14000+Math.random()*26000;lastPass=Date.now();commit();hwait(()=>lose(g.cur,'ระเบิดคามือ',1300),g.D);return}
+    if(Date.now()-lastPass<500)return;lastPass=Date.now();advance(g);commit()}
+  if(g.id=='react'&&g.o.includes(id)){if(a.early&&!g.st)return lose(id,'แตะก่อนสัญญาณ',1500);if(g.st&&g.t[id]==null&&isFinite(a.ms)){g.t[id]=Math.max(0,Math.round(a.ms));commit();if(g.o.every(i=>!P(i)||!P(i).on||g.t[i]!=null))endReact(g)}}
+}
+const act=a=>{const g=S.g;if(host)handle(online?me:g.cur,a);else send({t:'act',k:g.k,tn:g.tn,a})};
+const tomenu=()=>{hostT.forEach(clearTimeout);hostT=[];S.ph='menu';S.g=S.res=null;commit()};
+$('back').onclick=$('other').onclick=tomenu;$('again').onclick=()=>begin(S.g.id);
+$('reroll').onclick=()=>{S.res.pen=pick(S.res.pen);commit()};
+$('skip').onclick=()=>{if(S.g&&!S.g.over){advance(S.g);commit()}};
+$('res').addEventListener('cancel',e=>{e.preventDefault();if(host)tomenu()});
+$('play').addEventListener('contextmenu',e=>e.preventDefault());
+const turn=(g,my,other)=>{who(nm(g.cur)+(online&&g.cur==me?' (คุณ)':''));hint(mine(g.cur)?my:other)};
+let bt='';const ding=g=>{const k=g.k+g.tn;if(k!=bt){bt=k;if(online&&g.cur==me){buzz(60);beep(880,.12,'triangle',.12)}}};
+
+/* ---------- เกม: เทน้ำ ---------- */
+function pourMount(g0){
+  $('stage').innerHTML=`<svg viewBox="0 0 360 450" role="img" aria-label="แก้วน้ำและเหยือก">
+  <defs><clipPath id="gc"><path d="M84 120H276V196L250 418Q249 424 242 424H118Q111 424 110 418L84 196z"/></clipPath></defs>
+  <path d="M0 400H360V450H0z" fill="#1b93a8"/><path d="M0 400H360v8H0z" fill="#6fdbe8"/>
+  <ellipse id="pud" cx="180" cy="430" rx="0" ry="0" fill="#0d7fb8"/>
+  <path d="M84 196h192l-26 222q-1 6-8 6H118q-7 0-8-6z" fill="#dff8fc"/>
+  <rect id="strm" x="176" width="9" rx="4" fill="#0d7fb8"/>
+  <g clip-path="url(#gc)"><path id="wat" fill="#0d7fb8"/><path id="wat2" fill="#5cc0ea" opacity=".6"/></g>
+  <g id="face"><circle cx="152" cy="330" r="13" fill="#fff"/><circle cx="208" cy="330" r="13" fill="#fff"/><circle id="e1" cx="152" cy="330" r="6"/><circle id="e2" cx="208" cy="330" r="6"/><path id="mo" fill="none" stroke="#3a0d1c" stroke-width="5" stroke-linecap="round"/></g>
+  <path d="M84 196l26 222q1 6 8 6h124q7 0 8-6l26-222" fill="none" stroke="#3a0d1c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 226l15 130" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <g id="spill" fill="#0d7fb8" hidden><path d="M80 190q-14 90 10 230h20L86 196z"/><path d="M280 190q14 90-10 230h-20l24-224z"/></g>
+  <g id="jug"><path d="M112 14q44-4 40 34t-46 34" fill="none" stroke="#3a0d1c" stroke-width="12" stroke-linecap="round"/><path d="M0 0L36 4H118L110 100Q109 108 100 108H48Q39 108 38 100L32 34z" fill="#fff" stroke="#3a0d1c" stroke-width="6" stroke-linejoin="round"/><path d="M35 46H113L108 98Q107 104 100 104H49Q42 104 41 98z" fill="#e8332c"/><path d="M92 46h21l-5 52q-1 6-8 6h-12z" fill="#b91f25"/></g></svg>`;
+  $('ctl').innerHTML=`<button class="main" id="hold">กดค้างเพื่อเท</button><div class="seg" id="seg">${['แก้วเล็ก','แก้วกลาง','แก้วใหญ่'].map((t,i)=>`<button data-z="${i}">${t}</button>`).join('')}</div>`;
+  let g=g0,v=g.v,tn=g.tn,on=false,rate=0,got=0,tilt=0,last=performance.now(),raf,tk=0,sp=0,sent=0,live=false,idle=false,tv=null;
+  const b=$('hold'),K=()=>[1.7,1,.6][g.z]||1;
+  const dn=e=>{if(g.over||live||idle||!mine(g.cur))return;e.preventDefault();if(e.pointerId!=null)try{b.setPointerCapture(e.pointerId)}catch(x){}on=live=true;b.textContent='ปล่อยเพื่อหยุด';hint('กำลังเท');$('seg').hidden=true};
+  const up=()=>{if(on&&live){on=false;b.textContent='กดค้างเพื่อเท'}};
+  b.addEventListener('pointerdown',dn);for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,up);
+  b.addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat)dn(e)});b.addEventListener('keyup',up);b.addEventListener('blur',up);
+  $('seg').onclick=e=>{const z=e.target.dataset.z;if(z!=null&&!live)act({z:+z})};
+  const lv=()=>{if(online)send({t:'lv',k:g.k,x:{tn:g.tn,on,rate,v}},0)};
+  G.live=x=>{if(x.tn==g.tn&&!mine(g.cur)&&!g.over){on=!!x.on;rate=+x.rate||0;tv=+x.v||v;$('seg').hidden=true}};
+  G.up=n=>{g=n;if(g.tn!=tn){tn=g.tn;v=g.v;tv=null;on=live=idle=false;rate=got=0}
+    const my=mine(g.cur);ding(g);
+    if(g.over){on=live=false;rate=0;v=Math.max(v,g.v,g.lim+.5);b.disabled=true;b.textContent='น้ำล้น!';who(nm(g.hit));hint('น้ำล้นแก้ว');if($('spill').hasAttribute('hidden')){$('spill').removeAttribute('hidden');boom()}return}
+    if(!live){const w=g.v>=100?'น้ำพูนขอบแก้วแล้ว ':g.v>85?'ใกล้เต็มแล้ว ':'';turn(g,w+(online?'ตาคุณเทแล้ว':'ตาของ'),w+'ตาของ');b.disabled=!my||idle;b.textContent=my?'กดค้างเพื่อเท':'รอ '+nm(g.cur)+' เท'}
+    $('seg').hidden=!host||g.tn>0||live;for(const s of $('seg').children)s.setAttribute('aria-pressed',s.dataset.z==g.z)};
+  function fr(t){
+    const dt=Math.min(.05,(t-last)/1000);last=t;const my=mine(g.cur);
+    tilt+=((on?-52:0)-tilt)*Math.min(1,dt*9);
+    if(my&&!g.over){
+      if(on&&tilt<-26)rate=Math.min(20,Math.max(5,rate)+dt*9);else if(!on)rate=Math.max(0,rate-dt*45);
+      if(rate>0){v+=rate*K()*dt;got+=rate*K()*dt}
+      if(live&&t-sent>110){sent=t;lv()}
+      if(live&&v>g.lim){live=on=false;idle=true;lv();act({a:'spill',v})}
+      else if(live&&!on&&rate==0){live=false;lv();if(got<2.5*K())hint('น้อยไป ต้องเทเพิ่มอีกนิด');else{idle=true;got=0;act({a:'done',v})}}
+    }else if(tv!=null&&!g.over){v+=(tv-v)*Math.min(1,dt*10);if(on)tv+=rate*K()*dt}
+    if(rate>0&&(tk+=dt)>.09){tk=0;beep(260+v*5+rnd(60),.07,'sine',.05)}
+    if(g.over)sp=Math.min(1,sp+dt*1.6);
+    const y=418-Math.min(100,v)*2.2,dome=v>100?(v-100)*1.7:0,a=(rate>0?4:1.2),w=Math.sin(t/130)*a;
+    $('wat').setAttribute('d',`M80 ${y}Q132 ${y-dome*1.5+w} 180 ${y-dome}T280 ${y}V430H80z`);
+    if(dome)$('wat').setAttribute('d',`M84 ${y+w*.3}Q180 ${y-dome*2} 276 ${y-w*.3}V430H84z`);
+    $('wat2').setAttribute('d',`M84 ${y}Q180 ${y-dome*2+w} 276 ${y}Q180 ${y-dome*2+9+w} 84 ${y}z`);
+    const s=$('strm');s.setAttribute('y',112);s.setAttribute('height',rate>0?Math.max(0,y-dome-108):0);s.setAttribute('width',4+rate*.45);s.setAttribute('x',181-(4+rate*.45)/2);
+    $('jug').setAttribute('transform',`translate(181 112) rotate(${tilt})`);
+    $('pud').setAttribute('rx',sp*165);$('pud').setAttribute('ry',sp*17);
+    const lk=v>70?-6:0;for(const e of['e1','e2'])$(e).setAttribute('cy',330+lk);
+    $('mo').setAttribute('d',v>85?'M166 364q14-14 28 0':v>55?'M166 360h28':'M164 356q16 14 32 0');
+    raf=requestAnimationFrame(fr);
+  }
+  raf=requestAnimationFrame(fr);stop=()=>cancelAnimationFrame(raf);
+}
+
+/* ---------- เกม: วงล้อ ---------- */
+function wheelMount(g){
+  const n=g.o.length,A=360/n,C=['#e8332c','#ffffff','#35c4d7'],pt=(d,r)=>{const a=(d-90)*Math.PI/180;return (r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)};
+  $('stage').innerHTML=`<svg viewBox="-180 -200 360 400" role="img" aria-label="วงล้อชื่อผู้เล่น"><circle r="172" fill="#3a0d1c"/><g id="wh">${g.o.map((p,i)=>{const k=n%3==1&&i==n-1?'#ff8f3c':C[i%3];return `<path d="M0 0L${pt(i*A,158)}A158 158 0 0 1 ${pt((i+1)*A,158)}z" fill="${k}" stroke="#3a0d1c" stroke-width="3"/><text transform="rotate(${(i+.5)*A-90}) translate(148 0)" text-anchor="end" dominant-baseline="middle" font-family="Mitr,sans-serif" font-weight="500" font-size="${n>8?15:18}" fill="${k=='#e8332c'?'#fff':'#3a0d1c'}">${esc(nm(g.o[i]).length>11?nm(g.o[i]).slice(0,10)+'…':nm(g.o[i]))}</text>`}).join('')}</g><circle r="26" fill="#ffd02e" stroke="#3a0d1c" stroke-width="6"/><circle cx="-8" cy="-4" r="3.5"/><circle cx="8" cy="-4" r="3.5"/><path d="M-8 7q8 8 16 0" fill="none" stroke="#3a0d1c" stroke-width="4" stroke-linecap="round"/><path d="M-20-196H20L0-146z" fill="#fff" stroke="#3a0d1c" stroke-width="6" stroke-linejoin="round"/></svg>`;
+  $('ctl').innerHTML='<button class="main" id="spin">หมุนเลย</button>';$('spin').onclick=()=>act({a:'spin'});
+  let raf,run=false;stop=()=>cancelAnimationFrame(raf);
+  G.up=g=>{
+    if(!g.sp){hint(online?'ใครจะกดหมุนก็ได้':'แตะปุ่มแล้วลุ้นว่าใครจะโดน');return}
+    $('spin').disabled=true;$('spin').textContent=g.over?'ได้ตัวแล้ว':'ลุ้น...';
+    if(g.over){hint('วงล้อหยุดที่');if($('who').textContent!=nm(g.hit)){who(nm(g.hit));boom()}}else hint('กำลังหมุน');
+    if(run)return;run=true;const t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?300:5000;let pr=0;
+    const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/D)),r=g.sp*(1-(1-k)**4);$('wh').setAttribute('transform',`rotate(${r})`);const c=Math.floor(r/A);if(c!=pr){pr=c;beep(900,.03)}if(k<1)raf=requestAnimationFrame(f)};
+    raf=requestAnimationFrame(f)};
+}
+
+/* ---------- เกม: จระเข้ ---------- */
+function crocMount(g){
+  const tooth=(i)=>{const up=i<6,k=i%6,x=43+k*47;return `<g class="tooth" role="button" tabindex="0" aria-label="ฟันซี่ที่ ${i+1}" data-i="${i}"><rect x="${x-3}" y="${up?176:262}" width="45" height="68" fill="transparent"/><path d="${up?`M${x} 178h39v26q-3 24-19.500 28-17-4-19.500-28z`:`M${x} 328h39v-26q-3-24-19.500-28-17 4-19.500 28z`}" fill="#fff" stroke="#3a0d1c" stroke-width="4" stroke-linejoin="round"/></g>`};
+  $('stage').innerHTML=`<svg viewBox="0 0 360 420"><path id="mth" d="M22 170H338V340H22z" fill="#7a1230"/><ellipse cx="180" cy="300" rx="92" ry="40" fill="#e8536b"/>
+  <g id="jaw"><circle cx="100" cy="60" r="44" fill="#0f6b39"/><circle cx="260" cy="60" r="44" fill="#0f6b39"/><path d="M14 186V138Q14 62 180 62T346 138v48z" fill="#1a8f4b"/><path d="M14 186v-18H346v18z" fill="#0f6b39"/><circle cx="100" cy="56" r="26" fill="#fff"/><circle cx="260" cy="56" r="26" fill="#fff"/><circle cx="106" cy="62" r="12"/><circle cx="254" cy="62" r="12"/><ellipse cx="152" cy="118" rx="9" ry="6"/><ellipse cx="208" cy="118" rx="9" ry="6"/>${[0,1,2,3,4,5].map(tooth).join('')}</g>
+  <path d="M14 320H346v14Q346 408 180 408T14 334z" fill="#1a8f4b"/><path d="M60 372q120 26 240 0" stroke="#0f6b39" stroke-width="6" fill="none" stroke-linecap="round"/>${[6,7,8,9,10,11].map(tooth).join('')}</svg>`;
+  $('ctl').innerHTML='<p style="text-align:center">มีฟันผุซ่อนอยู่ซี่เดียว กดโดนเมื่อไหร่จระเข้งับทันที</p>';
+  let bit=false,cnt=g.down.length,cg=g;
+  const hit=e=>{const q=e.target.closest('.tooth');if(q&&!cg.over&&mine(cg.cur)&&!q.classList.contains('down'))act({i:+q.dataset.i})};
+  const s=$('stage').firstChild;s.addEventListener('click',hit);s.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();hit(e)}});
+  G.up=g=>{cg=g;ding(g);for(const i of g.down){const q=s.querySelector(`[data-i="${i|0}"]`);q.classList.add('down');q.setAttribute('aria-disabled','true')}
+    if(g.down.length>cnt){cnt=g.down.length;beep(520,.1,'triangle',.1)}
+    if(g.over){who(nm(g.hit));hint('งับ!');if(!bit){bit=true;$('jaw').style.transform='translateY(84px)';$('mth').setAttribute('d','M22 250H338V340H22z');boom()}return}
+    const r=g.down.length?'รอด! ':'';turn(g,r+(online?'ตาคุณกดฟันหนึ่งซี่':'ตาของ'),r+'ตาของ')};
+}
+
+/* ---------- เกม: ระเบิด ---------- */
+const CAT=['ผลไม้','ยี่ห้อขนม','จังหวัดในไทย','สัตว์มีสี่ขา','ของในห้องน้ำ','เมนูตามสั่ง','ประเทศในเอเชีย','ของสีแดง','อาชีพ','กีฬา','ของที่ต้องเสียบปลั๊ก','คำที่ขึ้นต้นด้วย ก','เครื่องดื่ม','ของในกระเป๋า','ชื่อดอกไม้'];
+function bombMount(){
+  $('stage').innerHTML='<svg viewBox="-8 -8 136 136" style="max-width:380px"><g id="bombs" style="animation-play-state:paused"><use href="#s-bomb"/></g></svg>';
+  $('ctl').innerHTML='<p style="text-align:center;font-size:18px" id="cat">พูดคำในหมวดที่กำหนด ห้ามซ้ำ แล้วรีบส่งต่อ</p><button class="main" id="go">จุดชนวน</button>';
+  $('go').onclick=()=>act({a:'go'});
+  let t0=0,end=false,cg;
+  const tick=()=>{if(end)return;const k=Math.min(1,(performance.now()-t0)/cg.D);if(mine(cg.cur)){beep(k>.75?1200:800,.04);if(online)buzz(15)}if($('bombs'))$('bombs').style.animationDuration=(.5-.35*k)+'s';wait(tick,850-650*k)};
+  G.up=g=>{cg=g;const my=mine(g.cur);ding(g);
+    if(g.over){if(!end){end=true;$('stage').innerHTML='<svg viewBox="-100 -100 200 200" style="max-width:420px"><path d="M0-96L20-50 62-76 52-28 98-18 60 12 82 58 34 48 10 94-14 52-60 74-50 26-96 8-54-20-72-62-24-50z" fill="#e8332c"/><path d="M0-54L14-26 40-40 32-12 56-4 32 10 42 36 16 28 2 54-10 28-36 40-28 12-54 2-28-14-38-38-12-28z" fill="#ffd02e"/></svg>';boom()}who(nm(g.hit));hint('ระเบิดลงที่');$('go').disabled=true;$('go').textContent='ตูม!';return}
+    if(g.st&&!t0){t0=performance.now();$('cat').innerHTML='หมวด <b class="big" style="font-size:26px"></b>';$('cat').lastChild.textContent=g.cat;$('bombs').style.animationPlayState='running';tick()}
+    turn(g,g.st?(online?'ระเบิดอยู่ที่คุณ!':'ระเบิดอยู่กับ'):'คนเริ่มถือระเบิด',g.st?'ระเบิดอยู่กับ':'คนเริ่มถือระเบิด');
+    $('stage').firstChild.style.transform=my?'':'scale(.45)';$('go').disabled=!my;$('go').textContent=my?(g.st?'พูดแล้ว ส่งต่อ':'จุดชนวน'):g.st?'ยังไม่ถึงตาคุณ':'รอ '+nm(g.cur)+' จุดชนวน'};
+}
+
+/* ---------- เกม: ใครช้าโดน (ออนไลน์) ---------- */
+function reactMount(){
+  $('stage').innerHTML='<button id="rp" style="position:absolute;inset:0 16px;border-radius:26px;font-size:34px;touch-action:none;background:#3a0d1c">อย่าเพิ่งแตะ</button>';
+  $('ctl').innerHTML='<p id="rt" style="text-align:center;font-size:18px;min-height:56px">พอจอเปลี่ยนเป็นสีเหลืองให้รีบแตะ แตะก่อนสัญญาณก็โดน</p>';
+  let t0=0,done=false,cg;const b=$('rp');
+  const tap=e=>{if(done||!cg||cg.over||!cg.o.includes(me))return;e.preventDefault();done=true;if(cg.st){const ms=performance.now()-t0;b.textContent=Math.round(ms)+' มิลลิวินาที';act({ms})}else{b.textContent='แตะเร็วไป!';act({early:1})}};
+  b.addEventListener('pointerdown',tap);b.addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat)tap(e)});
+  G.up=g=>{cg=g;
+    if(g.st&&!t0){t0=performance.now();b.style.background='#ffd02e';b.style.color='#3a0d1c';if(!done)b.textContent=g.o.includes(me)?'แตะ!':'รอบนี้ดูไปก่อน';beep(1000,.2)}
+    const r=g.o.filter(i=>g.t[i]!=null).sort((x,y)=>g.t[x]-g.t[y]);if(r.length)$('rt').textContent=r.map(i=>nm(i)+' '+g.t[i]).join('  ·  ');
+    if(g.over){if($('who').textContent!=nm(g.hit)){who(nm(g.hit));boom()}hint('คนที่โดนคือ')}else hint(g.st?'แตะเลย!':'เตรียมนิ้วให้พร้อม')};
+}
+
+/* ---------- เกม: วางนิ้ว (เครื่องเดียว) ---------- */
+function touchMount(){
+  G.up=()=>{};
+  hint('ทุกคนวางนิ้วค้างไว้พร้อมกัน');
+  $('stage').innerHTML='<div id="pad"><p>วางคนละหนึ่งนิ้วบนพื้นที่นี้ 2 ถึง 5 คน<br>ค้างไว้จนกว่าจะเลือกเสร็จ<br>เกมนี้ต้องใช้จอสัมผัส</p></div>';
+  const pad=$('pad'),m=new Map();let tm=[],lock=false;
+  const clr=()=>{tm.forEach(clearTimeout);tm=[]};
+  stop=clr;
+  function arm(){clr();for(const d of m.values())d.className='dot';pad.firstChild.hidden=m.size>0;
+    if(m.size<2){hint(m.size?'รอนิ้วคนอื่นอีก':'ทุกคนวางนิ้วค้างไว้พร้อมกัน');return}
+    hint(m.size+' นิ้วแล้ว ค้างไว้');tm.push(setTimeout(()=>{hint('กำลังเลือก...');let c=0;const N=14+rnd(8);
+      const st=()=>{const a=[...m.values()];a.forEach((d,i)=>d.className='dot'+(i==c%a.length?' on':''));beep(500+c*25,.05);buzz(12);
+        if(c++<N)tm.push(setTimeout(st,70+c*11));else{lock=true;const h=rnd(a.length);a.forEach((d,i)=>d.className='dot '+(i==h?'hit':'out'));hint('นิ้วสีแดงโดน!');boom();lose(null,'เลือกได้แล้ว',2000)}};st()},1800))}
+  const pos=(d,e)=>{const r=pad.getBoundingClientRect();d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px'};
+  pad.addEventListener('pointerdown',e=>{if(lock)return;e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(x){}const d=document.createElement('div');d.className='dot';pos(d,e);pad.append(d);m.set(e.pointerId,d);beep(400+m.size*90,.08,'sine',.1);arm()});
+  pad.addEventListener('pointermove',e=>{const d=m.get(e.pointerId);if(d&&!lock)pos(d,e)});
+  const off=e=>{const d=m.get(e.pointerId);if(!d||lock)return;d.remove();m.delete(e.pointerId);arm()};
+  pad.addEventListener('pointerup',off);pad.addEventListener('pointercancel',off);
+  pad.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+}
+
+
+const GAMES=[
+ {id:'pour',t:'เทน้ำใส่แก้ว',x:'ผลัดกันเทคนละนิด ใครทำล้นคนนั้นโดน',c:'#35c4d7',mount:pourMount},
+ {id:'wheel',t:'วงล้อชี้ชะตา',x:'หมุนทีเดียวรู้ผล',c:'#ffd02e',mount:wheelMount},
+ {id:'croc',t:'จระเข้งับ',x:'กดฟันผุเมื่อไหร่โดนงับ',c:'#ffa9c0',mount:crocMount},
+ {id:'bomb',t:'ระเบิดส่งต่อ',x:'พูดคำแล้วรีบส่ง',c:'#ff8f3c',mount:bombMount},
+ {id:'react',m:true,t:'ใครช้าโดน',x:'แตะช้าสุดคนนั้นโดน',c:'#b9a2ff',mount:reactMount},
+ {id:'touch',m:false,t:'นิ้วใครซวย',x:'วางนิ้วพร้อมกันบนจอ',c:'#b9a2ff',mount:touchMount}];
+
+/* ---------- เริ่ม ---------- */
+addEventListener('hashchange',()=>{const r=hashRoom();if(r&&r.s!=secret){if(online)quit('');room=r;view='entry';render()}});
+const hs=store(SS,'kd-host');
+if(!CAN)solo();
+else if(room&&hs&&hs.secret==room.s){ /* หัวห้องรีเฟรชหน้า กลับเข้าห้องเดิม */
+  S=hs.S;if(S.ph=='game'){S.ph='menu';S.g=S.res=null}const now=Date.now();S.p.forEach(p=>seen[p.id]=now);
+  secret=room.s;host=joined=online=true;view='room';const b=room.b;room=null;render();
+  net(secret,b).then(()=>{commit();heart()}).catch(()=>{$('lost').hidden=false;$('lost').textContent='เชื่อมต่อไม่ได้ ลองรีเฟรชหน้านี้อีกครั้ง'});
+}else render();
+}
+</script>
+</body>
+</html>
