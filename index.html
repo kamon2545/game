@@ -197,7 +197,7 @@ summary::after{content:"แก้ไข";margin-left:auto;font-size:15px;text-de
 <main id="menu" hidden><div class="wrap">
  <div class="mt"><button class="ic" id="mback" aria-label="กลับไปหน้าผู้เล่น"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M14 3l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 style="flex:1">เลือกเกม</h1><button class="ic fsb" aria-label="เล่นเต็มจอ" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ic gear" aria-label="ตั้งค่า"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1.500l2 3.500 3.800-1.300.9 3.900 3.900.9L22.300 12.300l2.200 2.700-3.300 2.200.4 4-4-.1-1.900 3.500L13 22.500l-3.200 2.100-1.900-3.500-4 .1.4-4L1 15l2.200-2.700L1.900 8.500l3.900-.9.9-3.900L10.500 5z" fill="currentColor"/><circle cx="13" cy="13.200" r="4.200" fill="var(--gh,#3a0d1c)"/></svg></button></div>
  <div id="wait" class="mec" hidden></div>
- <button id="free" class="tgl" role="switch" aria-checked="false" hidden><span><b>ให้เพื่อนเริ่มเกมเองได้</b>ปิดไว้: เพื่อนแตะเกมแล้วจะแค่บอกคุณ</span></button><div id="games"></div>
+ <button id="free" class="tgl" role="switch" aria-checked="false" hidden><span><b>ให้เพื่อนเลือกและตั้งค่าเกมได้</b>เปิด: เพื่อนตั้งค่าแล้วเริ่มเกมเองได้ ปิด: เพื่อนแค่บอกคุณว่าอยากเล่นอะไร</span></button><div id="games"></div>
  <h2 id="ch3" style="color:#fff;font-size:24px;margin:4px 0 10px">เกมจับโกหก</h2><div id="games3"></div>
  <h2 id="ch" style="color:#fff;font-size:24px;margin:4px 0 10px">เกมไพ่</h2><div id="games2"></div>
  <section class="card" style="max-width:none"><h2>คะแนนคนโดน</h2><ul class="ppl" id="ppl2"></ul><button id="dr2" style="margin-top:12px" hidden>แต่งตัวละคร</button></section>
@@ -267,14 +267,16 @@ const store=(s,k,v)=>{try{if(v===undefined)return JSON.parse(s().getItem(k));s()
 const LS=()=>localStorage,SS=()=>sessionStorage;
 
 const DEF=['เต้นท่าไก่ย่าง 10 วินาที','เล่าเรื่องน่าอายหนึ่งเรื่อง','ร้องเพลงหนึ่งท่อนให้เพื่อนฟัง','ทำเสียงสัตว์ที่เพื่อนเลือก','ชมเพื่อนคนหนึ่ง 3 ข้อ','พูดลงท้ายด้วย "เหมียว" จนจบรอบหน้า','ดื่มน้ำเปล่าหมดแก้ว','ลุกนั่ง 10 ครั้ง'];
-const old=store(LS,'kraidon')||{};
+/* old = ค่าที่เครื่องนี้จำไว้  ov = ค่าตั้งเกมที่เพื่อนส่งมา ใช้ในห้องนี้เท่านั้น ไม่ทับของหัวห้อง */
+const old0=store(LS,'kraidon')||{},CFK=['spy','seek','cat','place','ten','kang','ona','ito','slave'];let ov={};
+const old=new Proxy(old0,{get:(t,k)=>k in ov?ov[k]:t[k],set(t,k,v){if(CFK.includes(k)&&online&&!host)ov[k]=v;else{delete ov[k];t[k]=v}return true}});
 let idn=0;
 const mk=(n,s)=>({id:'L'+(++idn),n,s:+s||0,on:1});
 const localP=()=>(Array.isArray(old.p)&&old.p.length>1?old.p:[1,2,3,4].map(i=>({n:'ผู้เล่น '+i,s:0}))).map(p=>mk(String(p.n),p.s));
 /* S คือสถานะของทั้งห้อง หัวห้องเป็นคนแก้แล้วส่งให้ทุกเครื่อง */
 let S={rev:0,ph:'lobby',p:[],d:Array.isArray(old.d)&&old.d.length?old.d:DEF,g:null,res:null,last:null};
 let online=false,host=true,joined=false,secret='',me=store(SS,'kd-id')||rid(10);store(SS,'kd-id',me);
-const save=()=>{if(!host)return;if(!online)old.p=S.p.map(p=>({n:p.n,s:p.s}));old.d=S.d;store(LS,'kraidon',old);if(online)store(SS,'kd-host',{secret,S})};
+const save=()=>{if(!host)return;if(!online)old.p=S.p.map(p=>({n:p.n,s:p.s}));old.d=S.d;store(LS,'kraidon',old0);if(online)store(SS,'kd-host',{secret,S})};
 /* P0 = คนในห้องทุกคน, P = เหมือนกันแต่ไม่นับคนที่ออกจากรอบนี้ไปเป็นคนดู, actv = คนที่จะได้เล่นรอบถัดไป */
 const P0=id=>S.p.find(p=>p.id==id),P=id=>{const g=S.g;return g&&g.wo&&g.wo[id]?undefined:P0(id)},plrs=()=>S.p.filter(p=>p.on&&!p.w);
 /* จอของคนที่ออกไปเป็นคนดูกลางรอบ: เหมือนคนที่เข้าห้องมาทีหลัง ไม่มีไพ่หรือบทของตัวเองค้างอยู่ */
@@ -446,11 +448,13 @@ function got(m,lat){
     if(m.t=='hi')join(m);
     if(m.t=='act'&&S.g&&m.k==S.g.k&&m.tn==S.g.tn&&P(m.id))handle(m.id,m.a);
     if(m.t=='wish')wish(m.id,m.g);
+    if(m.t=='cfq'&&P0(m.id)&&CFK.includes(m.g))send({t:'cfs',to:m.id,g:m.g,c:old[m.g]||{}});
+    if(m.t=='start')frStart(m);
     if(m.t=='bye')kick(m.id);
     if(m.t=='watch')setW(m.id,m.w,1);
     if(m.t=='look'&&P0(m.id)){P0(m.id).l=giveLook(m.id,m.l);commit()}
     if(m.t=='name'&&P0(m.id)&&setName(m.id,m.n))commit();
-  }else if(m.t=='st'){
+  }else if(m.t=='cfs'){if(m.to==me)cfGot(m)}else if(m.t=='cfn'){if(m.to==me)note(m.x?'หัวห้องกำลังตั้งค่าเกมอื่นอยู่ บอกให้แล้วว่าคุณอยากเล่นเกมนี้':'เริ่มเกมตอนนี้ไม่ได้ ลองเลือกเกมใหม่อีกครั้ง',1)}else if(m.t=='st'){
     lastSt=Date.now();if(m.S.rev<=S.rev)return;S=m.S;
     if((S.ban||[]).some(b=>b.i.includes(me))){quit('หัวห้องไม่ให้คุณเข้าห้องนี้อีก');return}
     if(P0(me))joined=true;else if(joined){quit('หัวห้องเตะคุณออกจากห้องแล้ว');return}
@@ -549,7 +553,7 @@ let view='entry',room=hashRoom(),busy=false;
 const fail=t=>{$('err').hidden=!t;$('err').textContent=t||''};
 function quit(msg){
   if(online&&!host)send({t:'bye'});clearInterval(beat);rtStop();clean();const c=mq;mq=null;if(c)sq.then(()=>setTimeout(()=>c.end(),300));
-  online=joined=false;host=true;G=null;S={...S,ph:'lobby',p:[],g:null,res:null};view='entry';$('lost').hidden=true;fail(msg);render();
+  online=joined=false;host=true;G=null;ov={};S={...S,ph:'lobby',p:[],g:null,res:null};view='entry';$('lost').hidden=true;fail(msg);render();
 }
 async function start(){
   const sec=room?room.s:rid(16);let b;
@@ -595,6 +599,7 @@ const who=t=>{if($('who').textContent!=t)$('who').textContent=t};
 const wait=(f,ms)=>later.push(setTimeout(f,ms)),hwait=(f,ms)=>hostT.push(setTimeout(f,ms));
 function clean(){stop();stop=()=>{};later.forEach(clearTimeout);later=[];mounted=null}
 function render(){
+  cfWatch();
   const inRoom=view!='entry',ph=inRoom&&(joined||!online)?S.ph:'lobby',pg=ph+view;
   $('p1').hidden=ph!='lobby';$('menu').hidden=ph!='menu';$('play').hidden=ph!='game';
   if(pg!=shown){shown=pg;scrollTo(0,0);if(ph=='menu')pens();if(ph=='lobby'&&view=='local')locals()}else if(ph=='lobby'&&view=='local')locals();
@@ -1597,7 +1602,7 @@ function openCfg(){
     for(const k of $('cfb').querySelectorAll('[data-ic]')){const x=k.getContext('2d');x.scale(2,2);ico(x,k.dataset.ic,22,22,1)}pv()};
   $('cfb').oninput=e=>{const pn=e.target.dataset.pn;if(pn){const v=e.target.value.trim().slice(0,18);c.pnm={...c.pnm};if(v&&v!=PW[pn][0])c.pnm[pn]=v;else delete c.pnm[pn];return keep()}const K=e.target.dataset.po;if(K){const x=+e.target.dataset.x,o=pwO(c,K),v=+e.target.value;o[x]=x==1&&v>=pwN()?99:v;c.po={...c.po,[K]:o};e.target.previousElementSibling.textContent=pwV(o,x);$('ps_'+K).textContent=pwSum(o,K.slice(2));return keep()}const k=e.target.dataset.s;if(!k)return;c[k]=+e.target.value;$('v_'+k).textContent=vl(k);pv();keep()};
   $('cfb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;beep(500,.04,'triangle',.08);if(d.pl){const on=$('cpl').classList.toggle('big');b.textContent=on?'ย่อแผนผัง':'ขยายแผนผัง';if(on){const w=$('cpl').parentNode;w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=(w.scrollHeight-w.clientHeight)/2}return}if(b.id=='srs')for(const[k]of SLD)c[k]=SPYD[k];else if(d.m)c.map=d.m;else if(d.b)c.dev^=+d.b;else if(d.nw)c.nw^=+d.nw;else if(d.sbk)c.sbk^=+d.sbk;else if(d.tab){tab=d.tab;keep();draw();D.scrollTop=0;return}else if(d.ps)pwSec=pwSec==d.ps?'':d.ps;else if(d.pa)c[d.pa]=+d.pv?2**PWS.find(x=>x[2]==d.pa)[1].length-1:0;else if(d.pe)pwEd=pwEd==d.pe?'':d.pe;else if(d.pf)c[d.pf]^=+d.pv;else if(d.k)c[d.k]=+d.v;else if(d.t){const l=[...(c.off[c.map]||[])],i=+d.t,j=l.indexOf(i);if(j>=0)l.splice(j,1);else if(l.length<buildMap(c.map).st.length-1)l.push(i);else return bad2();c.off[c.map]=l}keep();const y=D.scrollTop;draw();D.scrollTop=y};
-  $('cfgo').onclick=()=>{keep();D.close();begin('spy')};$('cfx').onclick=()=>D.close();draw();D.showModal();D.scrollTop=0;
+  $('cfgo').onclick=()=>{keep();D.close();goBegin('spy')};$('cfx').onclick=()=>D.close();draw();D.showModal();D.scrollTop=0;
 }
 function spyMount(g0){
   setMap(g0.mp);const I=g0.o.indexOf(me),inG=I>=0,isG=g0.gh.includes(me),col=pc;
@@ -2754,12 +2759,12 @@ function shootMount(g0){
 }
 /* ---------- เลือกเกมจากหน้าเมนู ---------- */
 const gm=id=>GAMES.find(x=>x.id==id);
-const choose=id=>id=='spy'?openCfg():id=='seek'?openSeek():id=='cat'?openCat():id=='place'?openPlace():id=='ten'||id=='kang'?openCard(id):id=='ona'?openOna():id=='ito'?openIto():id=='slave'?openSlave():begin(id);
+const choose=id=>(host&&delete ov[id],id=='spy')?openCfg():id=='seek'?openSeek():id=='cat'?openCat():id=='place'?openPlace():id=='ten'||id=='kang'?openCard(id):id=='ona'?openOna():id=='ito'?openIto():id=='slave'?openSlave():begin(id);
 const cfOpen=()=>$('cfg').open||$('cf2').open;
 /* ---------- บอกว่าเราคือใคร และเลือกเกมได้ไหม ---------- */
 function meCard(id){
   const e=$(id),p=P0(me),ok=host||!!S.free&&!(p&&p.w),h=S.p[0]?S.p[0].n:'หัวห้อง';e.hidden=!(online&&p);if(e.hidden)return;
-  e.className='mec '+(ok?'yes':'no');put(id,`${av(lk(me))}<div><b>คุณคือ ${esc(p.n)}${host?' <u>หัวห้อง</u>':''}</b><p><i>${ok?'✓':'✕'}</i><span>${host?'คุณเลือกเกมได้'+(S.free?' เพื่อนก็เลือกได้ด้วย':' คนอื่นเลือกไม่ได้'):ok?'คุณเลือกเกมได้ หัวห้องเปิดให้ทุกคนเลือก':p.w?'คนดูเลือกเกมไม่ได้':`คุณเลือกเกมไม่ได้ ต้องให้ ${esc(h)} (หัวห้อง) เลือก`}</span></p>${p.w?`<p class="wtn">${EYE}<span>${p.w==2?'หัวห้องให้คุณเป็นคนดู ต้องรอหัวห้องปลดล็อก':'คุณเป็นคนดูอยู่'}</span></p>`:''}</div><div class="mbs"><button class="alt" data-nm aria-label="แก้ชื่อของคุณ">แก้ชื่อ</button><button class="${p.w?'':'alt'}" data-wt ${p.w==2?'aria-disabled="true"':''}>${p.w==2?'ล็อกอยู่':p.w?'กลับมาเล่น':'ดูเฉย ๆ'}</button></div>`)}
+  e.className='mec '+(ok?'yes':'no');put(id,`${av(lk(me))}<div><b>คุณคือ ${esc(p.n)}${host?' <u>หัวห้อง</u>':''}</b><p><i>${ok?'✓':'✕'}</i><span>${host?'คุณเลือกเกมได้'+(S.free?' เพื่อนก็เลือกได้ด้วย':' คนอื่นเลือกไม่ได้'):ok?'คุณเลือกและตั้งค่าเกมได้ หัวห้องเปิดให้':p.w?'คนดูเลือกเกมไม่ได้':`คุณเลือกเกมไม่ได้ ต้องให้ ${esc(h)} (หัวห้อง) เลือก`}</span></p>${p.w?`<p class="wtn">${EYE}<span>${p.w==2?'หัวห้องให้คุณเป็นคนดู ต้องรอหัวห้องปลดล็อก':'คุณเป็นคนดูอยู่'}</span></p>`:''}</div><div class="mbs"><button class="alt" data-nm aria-label="แก้ชื่อของคุณ">แก้ชื่อ</button><button class="${p.w?'':'alt'}" data-wt ${p.w==2?'aria-disabled="true"':''}>${p.w==2?'ล็อกอยู่':p.w?'กลับมาเล่น':'ดูเฉย ๆ'}</button></div>`)}
 /* แก้ชื่อตัวเอง: หัวห้องเป็นคนบันทึก ชื่อซ้ำกันไม่ได้ */
 const cleanName=n=>String(n||'').replace(/\s+/g,' ').trim().slice(0,16),nameUsed=(id,n)=>S.p.some(p=>p.id!=id&&p.n==n);
 function setName(id,n){n=cleanName(n);const p=P0(id);if(!p||!n||nameUsed(id,n)||p.n==n)return false;p.n=n;return true}
@@ -2770,6 +2775,7 @@ let usI=null;
 /* ข้อความแจ้งเตือนลอยด้านบน อยู่เหนือทุกหน้าต่าง */
 let ntT=0,wOld=null;
 function note(t,bad){const e=$('ntf');e.textContent=t;e.className=bad?'bad':'';e.hidden=false;try{if(e.matches(':popover-open'))e.hidePopover();e.showPopover()}catch(x){}clearTimeout(ntT);ntT=setTimeout(()=>{try{e.hidePopover()}catch(x){}e.hidden=true},4500)}
+const noteX=()=>{clearTimeout(ntT);const e=$('ntf');try{e.hidePopover()}catch(x){}e.hidden=true};
 const lkMsg=()=>`หัวห้องล็อกให้คุณดูอย่างเดียว กลับมาเล่นไม่ได้ ต้องให้ ${S.p[0]?S.p[0].n:'หัวห้อง'} ปลดล็อกก่อน`;
 /* แจ้งเมื่อหัวห้องล็อกหรือปลดล็อกเรา */
 function wNote(){const p=online&&!host&&P0(me),w=p?p.w||0:null,o=wOld;wOld=w;if(w==null||o===w)return;if(w==2){note(lkMsg(),1);buzz([60,50,60]);beep(260,.18,'square',.07)}else if(o==2){note(w?'หัวห้องปลดล็อกแล้ว กดกลับมาเล่นได้เลย':'หัวห้องให้คุณกลับมาเล่นแล้ว'+(S.ph=='game'?' ได้เล่นตั้งแต่รอบหน้า':''));buzz(60);beep(780,.14,'triangle',.12)}}
@@ -2823,12 +2829,29 @@ const HTP={
  slave:['แจกไพ่จนหมดกอง คนที่มี 3 ดอกจิกเริ่มก่อน','ลงไพ่เดี่ยว คู่ ตอง หรือโฟร์ คนต่อไปต้องลงจำนวนเท่ากันแต่ใหญ่กว่า 3 เล็กสุด 2 ใหญ่สุด เลขเท่ากันดูที่ดอก ดอกจิกเล็กสุด โพดำใหญ่สุด','สู้ไม่ไหวหรือไม่อยากลงกดผ่าน ผ่านแล้วต้องรอกองใหม่ ถ้าไม่มีใครสู้ คนลงล่าสุดเริ่มกองใหม่','หมดมือคนแรกเป็นคิง คนสุดท้ายเป็นสลาฟและโดน','รอบต่อไปสลาฟต้องให้ไพ่ใหญ่ 2 ใบกับคิง แล้วคิงเลือกไพ่คืนให้ 2 ใบ'],
  kang:['ได้คนละ 5 ใบ ทำแต้มรวมให้น้อยที่สุด','ถึงตาแตะกองเพื่อจั่ว แล้วทิ้ง เลขเดียวกันทิ้งพร้อมกันได้','มีไพ่ตรงกับใบที่เพิ่งทิ้ง กดไหลได้ทันที','มั่นใจว่าน้อยสุดกดแคง! ถ้าพลาดคุณโดนเอง']};
 const giCf=id=>['spy','seek','cat','place','ten','kang','ona','ito','slave'].includes(id);let giI=null;
-const giGo=id=>host?choose(id):send({t:'wish',g:id});
+const canCf=()=>!host&&online&&!!S.free&&!((P0(me)||{}).w);
+const giGo=id=>host?choose(id):canCf()&&giCf(id)?cfAsk(id):send({t:'wish',g:id});
+/* ---------- เพื่อนตั้งค่าเกมเอง (เมื่อหัวห้องเปิดให้) ----------
+   ขอค่าล่าสุดของห้องจากหัวห้อง > แก้บนเครื่องตัวเอง > กดเริ่มแล้วส่งกลับไปให้หัวห้องเริ่มเกม */
+let cfW=null,cfT=0,cfOn=false;
+function cfAsk(id){cfW=id;clearTimeout(cfT);send({t:'cfq',g:id});note('กำลังเปิดหน้าตั้งค่า...');cfT=setTimeout(()=>{if(cfW==id)cfShow(id)},3000)}
+function cfGot(m){if(m.g!=cfW)return;ov[m.g]=m.c&&typeof m.c=='object'?m.c:{};cfShow(m.g)}
+function cfShow(id){cfW=null;clearTimeout(cfT);noteX();if(S.ph!='menu'||!canCf())return;cfOn=true;choose(id)}
+function goBegin(id){if(host)return begin(id);cfOn=false;send({t:'start',g:id,c:old[id]||{},q:id=='ona'?onSeat:undefined});note('กำลังเริ่มเกม...')}
+/* หัวห้อง: เริ่มเกมตามค่าที่เพื่อนตั้ง */
+function frStart(m){
+  const p=P0(m.id),d=gm(m.g),n=plrs().length,no=x=>send({t:'cfn',to:m.id,x});if(!p||p.w||!d||!S.free||S.ph!='menu'||n<(d.min||2)||n>(d.max||12)||!CFK.includes(m.g))return no(0);
+  if(cfOpen()){if((S.wish||{})[m.id]!=m.g)wish(m.id,m.g);return no(1)}
+  const c=m.c;if(c&&typeof c=='object'&&!Array.isArray(c)&&JSON.stringify(c).length<80000)ov[m.g]=c;if(m.g=='ona'&&Array.isArray(m.q))onSeat=m.q.filter(i=>P0(i));
+  try{begin(m.g)}catch(x){console.error(x);delete ov[m.g];tomenu()}
+}
+/* ระหว่างเพื่อนตั้งค่าอยู่: เกมเริ่มแล้ว หรือหัวห้องปิดสิทธิ์ ให้ปิดหน้าตั้งค่า */
+function cfWatch(){if(host||!cfOn)return;if(!cfOpen()){cfOn=false;return}const g=S.ph!='menu';if(!g&&canCf())return;cfOn=false;for(const i of['cfg','cf2'])if($(i).open)$(i).close();note(g?'มีคนเริ่มเกมก่อนแล้ว':(P0(me)||{}).w?'คุณเป็นคนดูแล้ว เลือกเกมไม่ได้':'หัวห้องปิดการเลือกเกมแล้ว',1)}
 function gameIntro(id){giI=id;const D=$('gi');giUp();if(!D.open){D.showModal();D.scrollTop=0}}
 function giUp(){
   const D=$('gi'),d=giI&&gm(giI);if(!d)return;const n=plrs().length,lo=d.min||2,hi=d.max||12,bad=n<lo||n>hi,wt=!host&&!!(P0(me)||{}).w,ok=host||S.free&&!wt,mine=(S.wish||{})[me]==giI,h=S.p[0]?S.p[0].n:'หัวห้อง';
   put('gib',`<div class="gih" style="background:${d.c}"><svg aria-hidden="true"><use href="#s-${d.id}"/></svg><h2>${d.t}</h2><p>เล่นได้ ${lo} ถึง ${hi} คน</p></div><button class="dmb" data-ch="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>ดูตัวอย่างการเล่น</button><h3>วิธีเล่น</h3><ol class="gil">${(HTP[d.id]||[d.x]).map(t=>`<li>${t}</li>`).join('')}</ol>${d.id=='spy'?'<button class="alt" data-ch="2">ความสามารถของผีและการก่อกวน</button>':''}${bad?`<p class="gin">ตอนนี้มี ${n} คน ${n<lo?'ต้องมีอย่างน้อย '+lo+' คน':'เล่นได้ไม่เกิน '+hi+' คน'}</p>`:wt?'<p class="gin">คุณเป็นคนดูอยู่ เลือกเกมหรือบอกว่าอยากเล่นไม่ได้</p>':!ok?`<p class="gin">คุณเลือกเกมไม่ได้ ต้องให้ ${esc(h)} (หัวห้อง) เลือก กดบอกได้ว่าอยากเล่นเกมนี้</p>`:''}`);
-  const g=$('gigo');g.disabled=bad||wt;g.textContent=wt?'คนดูเลือกเกมไม่ได้':ok?host&&giCf(giI)?'ตั้งค่าแล้วเล่น':'เล่นเลย':mine?'ยกเลิกที่บอกไว้':'บอกว่าอยากเล่น'}
+  const g=$('gigo');g.disabled=bad||wt;g.textContent=wt?'คนดูเลือกเกมไม่ได้':ok?giCf(giI)?'ตั้งค่าแล้วเล่น':'เล่นเลย':mine?'ยกเลิกที่บอกไว้':'บอกว่าอยากเล่น'}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bk]');if(b){beep(420,.05,'triangle',.07);b.closest('dialog').close()}});
 $('gix').onclick=()=>$('gi').close();$('gi').addEventListener('close',()=>{if(!$('gi').open)giI=null});
 $('gigo').onclick=()=>{const id=giI;if(!id)return;beep(600,.08,'triangle',.1);$('gi').close();giGo(id)};
@@ -2849,7 +2872,7 @@ function wishBar(){
 $('wsh').onclick=e=>{const b=e.target.closest('[data-go]');if(b){beep(600,.08,'triangle',.1);gameIntro(b.dataset.go)}};
 $('free').onclick=()=>{S.free=S.free?0:1;old.free=S.free;beep(620,.06,'triangle',.1);commit()};
 $('cf2x').onclick=()=>$('cf2').close();
-function cf2(html,go){const D=$('cf2');$('cf2b').innerHTML=html;$('cf2go').onclick=()=>{D.close();begin(go)};if(!D.open){D.showModal();D.scrollTop=0}}
+function cf2(html,go){const D=$('cf2');$('cf2b').innerHTML=html;$('cf2go').onclick=()=>{D.close();goBegin(go)};if(!D.open){D.showModal();D.scrollTop=0}}
 
 /* ---------- ตั้งค่าแมวตูม ---------- */
 function openCat(){
